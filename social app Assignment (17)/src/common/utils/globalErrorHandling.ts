@@ -1,0 +1,13 @@
+import { NextFunction, Request , Response } from "express"
+
+export class AppError extends Error{
+    constructor(public message : any , public statusCode : number=500){
+        super(message);
+    }
+}
+
+ export const globalErrorHandling = (err: AppError, req: Request, res: Response, next: NextFunction) => {
+    const statusCode = err.statusCode as number || 500
+  res.status(statusCode).json({statusCode , message : err.message , stack : err.stack});
+}
+

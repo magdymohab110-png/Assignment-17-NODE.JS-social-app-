@@ -1,0 +1,982 @@
+{
+  "info": {
+    "_postman_id": "f8120246-3194-4431-ba61-5d02a6564963",
+    "name": "Assignment 17 social app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49377799",
+    "_collection_link": "https://go.postman.co/collection/49377799-f8120246-3194-4431-ba61-5d02a6564963?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "upload",
+      "item": [
+        {
+          "name": "upload one file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/th.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload one large file",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachment",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Windows Photo Viewer Wallpaper.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload/large",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload",
+                "large"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "upload files",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/th.jpg",
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Windows Photo Viewer Wallpaper.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/upload/files",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "upload",
+                "files"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get upload file download or not",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{local_url}}/upload/social_media_app/attachments/6678c020-4690-4ac6-bc84-4b06da930ef8/one.png?download=true",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload",
+                "social_media_app",
+                "attachments",
+                "6678c020-4690-4ac6-bc84-4b06da930ef8",
+                "one.png"
+              ],
+              "query": [
+                {
+                  "key": "download",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create pre signed url",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fileName\" : \"three.png\",\r\n    \"contentType\" : \"png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/create-pre-signed-url",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "create-pre-signed-url"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete uploaded file",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/upload?key=social_media_app/attachments/90be8513-8c37-4d1c-a277-36113ed73d27__one.png",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "social_media_app/attachments/90be8513-8c37-4d1c-a277-36113ed73d27__one.png"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete uploaded files",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"keys\" : [\"social_media_app/attachments/ee2cb681-3fcf-440d-bb7f-09c50c7d3d15/three.png\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/upload/all",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "upload",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "sign up user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\" : \"mohab\",\r\n    \"lName\" : \"magdy\",\r\n    \"phone\" : \"01285192056\",\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"password\" : \"Moh1234578\",\r\n    \"cPassword\" : \"Moh1234578\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signup",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirm email",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"otp\" : \"416261\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/confirm-email",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "confirm-email"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "sign in user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let response = pm.response.json();",
+                  "pm.environment.set(\"access_token\", response.data.access_token);",
+                  "pm.environment.set(\"refresh_token\", response.data.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n    \"email\" : \"mohabmagdy425@gmail.com\",\r\n    \"password\" : \"Moh1234578\"\r\n  \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/signin",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "signin"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "test",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/test",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "test"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "resend otp",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\" : \"magdymohab348@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/auth/resend-otp",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "auth",
+                "resend-otp"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user",
+      "item": [
+        {
+          "name": "get profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\" : \"mohab\",\r\n    \"lName\" : \"magdy\",\r\n    \"phone\" : \"01285192056\",\r\n    \"email\" : \"magdymohab348@gmail.com\",\r\n    \"password\" : \"Moh1234578\",\r\n    \"cPassword\" : \"Moh1234578\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/user/profile",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "post",
+      "item": [
+        {
+          "name": "create post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "hi",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "allowComment",
+                  "value": "allow",
+                  "type": "text"
+                },
+                {
+                  "key": "availability",
+                  "value": "public",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Screenshots/Screenshot (97).png",
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Screenshots/Screenshot (95).png"
+                  ]
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b1441fa558ac11d49d77a04",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/post/create",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "post",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "hi",
+                  "type": "text"
+                },
+                {
+                  "key": "allowComment",
+                  "value": "allow",
+                  "type": "text"
+                },
+                {
+                  "key": "availability",
+                  "value": "public",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Screenshots/Screenshot (97).png"
+                  ],
+                  "disabled": true
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b1441fa558ac11d49d77a04",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/post/update/6b159934f1618004f94682bf",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "post",
+                "update",
+                "6b159934f1618004f94682bf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "like and unlike post",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/post/like/6b159934f1618004f94682bf",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "post",
+                "like",
+                "6b159934f1618004f94682bf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific post",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/post/6b144172558ac11d49d77a03",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "post",
+                "6b144172558ac11d49d77a03"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/post/6b159934f1618004f94682bf",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "post",
+                "6b159934f1618004f94682bf"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "item": [
+        {
+          "name": "create comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "hi",
+                  "type": "text"
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b1441fa558ac11d49d77a04",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Windows Photo Viewer Wallpaper.jpg"
+                  ]
+                },
+                {
+                  "key": "postId",
+                  "value": "6b16eb4d0475aea07c4b57a4",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/comment/create",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "create"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create replay comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "hi welcome",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b1441fa558ac11d49d77a04",
+                  "type": "text"
+                },
+                {
+                  "key": "postId",
+                  "value": "6b159934f1618004f94682bf",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/comment/6b16e850d8def0c0d8fa5796/replay",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "6b16e850d8def0c0d8fa5796",
+                "replay"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "content",
+                  "value": "hi 2",
+                  "type": "text"
+                },
+                {
+                  "key": "attachments",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/Mohab 2006/OneDrive/Pictures/Screenshots/Screenshot (76).png"
+                  ]
+                },
+                {
+                  "key": "tags[0]",
+                  "value": "6b0dc1c9f36dba4a360c735e",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "removeFiles[0]",
+                  "value": "social_media_app/users/6b1441fa558ac11d49d77a04/posts/71dac231-9b3b-4867-b563-12824ad4f432/comments/aa7d2107-1d80-4c65-afee-482787787e83/eaf50166-81e0-4097-bcf1-55099d0b3dfd__Windows Photo Viewer Wallpaper.jpg",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "removeTags[0]",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{local_url}}/comment/update/6b157ceda7eb1f3c4a7341d8",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "update",
+                "6b157ceda7eb1f3c4a7341d8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/comment/all?page=1",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "all"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "like and unlike comment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/comment/like/6b16ec140475aea07c4b57a9",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "like",
+                "6b16ec140475aea07c4b57a9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get specific comment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/comment/6b157ceda7eb1f3c4a7341d8",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "6b157ceda7eb1f3c4a7341d8"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{local_url}}/comment/6b16f1a14918e75f0ac07afa",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "comment",
+                "6b16f1a14918e75f0ac07afa"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "notification",
+      "item": [
+        {
+          "name": "get all notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/notification/all",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notification",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mark as read notification",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/notification/read/6b20471f5447e7e69149400b",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notification",
+                "read",
+                "6b20471f5447e7e69149400b"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mark all as read notification",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "authorization",
+                "value": "{{Bearer_prefix}}{{access_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{local_url}}/notification/read-all",
+              "host": [
+                "{{local_url}}"
+              ],
+              "path": [
+                "notification",
+                "read-all"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
